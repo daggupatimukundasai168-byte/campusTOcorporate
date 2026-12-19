@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/posts/:post_id/comments"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  post_id: 5ba88e4b-73c2-5a0b-c209-df7a044dccce
+settings: {}
+examples: ./.resources/Get Comment Tree.resources/examples
+order: 2000

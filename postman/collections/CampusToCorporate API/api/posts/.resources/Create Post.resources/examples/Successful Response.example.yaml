@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/posts"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  body:
+    type: json
+    content: |-
+      {
+        "title": "string",
+        "content": "stringstring",
+        "hub_tag": "CampusPlacements",
+        "is_anonymous": true
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "d44dd3c9-a17b-1842-c3c8-3c14a298575c",
+        "title": "string",
+        "content": "string",
+        "hub_tag": "string",
+        "is_anonymous": false,
+        "author_badge": "string",
+        "upvote_count": 4625,
+        "created_at": "2007-02-16T15:43:17.370Z",
+        "author_identity": "string"
+      }
+order: 1000

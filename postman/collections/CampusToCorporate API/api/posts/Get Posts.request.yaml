@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/posts?hub_tag=string"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  hub_tag: string
+settings: {}
+examples: ./.resources/Get Posts.resources/examples
+order: 3000

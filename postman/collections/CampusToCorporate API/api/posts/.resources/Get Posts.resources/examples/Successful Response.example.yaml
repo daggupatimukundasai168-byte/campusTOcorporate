@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/posts?hub_tag=string"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    hub_tag: string
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "cea61f38-1a77-669b-bfbf-7c9bcf2b0e98",
+          "title": "string",
+          "content": "string",
+          "hub_tag": "string",
+          "is_anonymous": false,
+          "author_badge": "string",
+          "upvote_count": 7452,
+          "created_at": "1987-11-24T10:11:25.453Z",
+          "author_identity": "string"
+        },
+        {
+          "id": "4ff2ea90-49a6-caa0-1913-22907f1b35f2",
+          "title": "string",
+          "content": "string",
+          "hub_tag": "string",
+          "is_anonymous": true,
+          "author_badge": "string",
+          "upvote_count": 1609,
+          "created_at": "1956-02-18T11:27:04.163Z",
+          "author_identity": "string"
+        }
+      ]
+order: 1000

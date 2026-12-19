@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/posts/:post_id/vote"
+method: POST
+headers:
+  Accept: application/json
+pathVariables:
+  post_id: 5ba88e4b-73c2-5a0b-c209-df7a044dccce
+auth:
+  type: oauth2
+  credentials:
+    accessTokenUrl: /api/auth/token
+    grant_type: password_credentials
+settings: {}
+examples: ./.resources/Toggle Vote.resources/examples
+order: 1000

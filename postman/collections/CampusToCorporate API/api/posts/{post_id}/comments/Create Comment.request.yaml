@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/posts/:post_id/comments"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  post_id: 5ba88e4b-73c2-5a0b-c209-df7a044dccce
+body:
+  type: json
+  content: |-
+    {
+      "content": "string",
+      "parent_id": "f7886017-4f08-0d87-abbb-13432f572e69",
+      "is_anonymous": true
+    }
+auth:
+  type: oauth2
+  credentials:
+    accessTokenUrl: /api/auth/token
+    grant_type: password_credentials
+settings: {}
+examples: ./.resources/Create Comment.resources/examples
+order: 1000

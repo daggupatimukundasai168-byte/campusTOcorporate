@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/posts/:post_id/comments"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: Authorization
+      value: <token>
+      description: "Added as a part of security scheme: oauth2"
+  pathVariables:
+    post_id: 5ba88e4b-73c2-5a0b-c209-df7a044dccce
+  body:
+    type: json
+    content: |-
+      {
+        "content": "string",
+        "parent_id": "f7886017-4f08-0d87-abbb-13432f572e69",
+        "is_anonymous": true
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "4be13670-1005-e804-9d1d-a3fbb0aa7993",
+        "post_id": "7b49c241-a185-946a-9140-a238f5f8ccf3",
+        "parent_id": "50161fb3-7456-b341-ca21-ed6cd6296b13",
+        "content": "string",
+        "is_anonymous": false,
+        "author_badge": "string",
+        "created_at": "1970-12-02T18:01:46.104Z",
+        "author_identity": "string"
+      }
+order: 1000

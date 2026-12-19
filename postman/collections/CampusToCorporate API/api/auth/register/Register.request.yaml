@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "E4pdaKFTMQIc5@jtLxRtTXpUEvehZ.em",
+      "password": "string",
+      "role": "professional",
+      "institution_or_company": "string"
+    }
+settings: {}
+examples: ./.resources/Register.resources/examples
+order: 1000

@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/posts"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "string",
+      "content": "stringstring",
+      "hub_tag": "CampusPlacements",
+      "is_anonymous": true
+    }
+auth:
+  type: oauth2
+  credentials:
+    accessTokenUrl: /api/auth/token
+    grant_type: password_credentials
+settings: {}
+examples: ./.resources/Create Post.resources/examples
+order: 2000

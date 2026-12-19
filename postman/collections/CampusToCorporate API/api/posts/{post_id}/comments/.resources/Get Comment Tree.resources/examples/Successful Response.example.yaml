@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/posts/:post_id/comments"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    post_id: 5ba88e4b-73c2-5a0b-c209-df7a044dccce
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "21e6033f-945d-ab4a-b722-ffbe83d377a0",
+          "post_id": "d4cead7d-5ee3-5e89-ae89-6d94f4c2541e",
+          "parent_id": "cb32d065-ec48-f6cd-280b-671dea6827b2",
+          "content": "string",
+          "is_anonymous": false,
+          "author_badge": "string",
+          "created_at": "2024-07-03T23:18:38.466Z",
+          "author_identity": "string"
+        },
+        {
+          "id": "54de3311-fa5e-5356-d40c-cad379198aa7",
+          "post_id": "c38049f0-9417-4aca-8e5a-c4fb9695807b",
+          "parent_id": "3ab6f7a1-17ad-fda0-6ac3-31654c2980ad",
+          "content": "string",
+          "is_anonymous": false,
+          "author_badge": "string",
+          "created_at": "1990-08-16T04:29:53.127Z",
+          "author_identity": "string"
+        }
+      ]
+order: 1000
