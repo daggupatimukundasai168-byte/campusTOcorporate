@@ -14,7 +14,20 @@ class User(Base):
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
     role: Mapped[str] = mapped_column(String(50), nullable=False, default="student")  # "student" or "professional"
     institution_or_company: Mapped[str] = mapped_column(String(255), nullable=False)
-    is_verified: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    # Domain + OTP Verification
+    is_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    verification_badge: Mapped[str | None] = mapped_column(String(30), nullable=True)  # "student" or "professional"
+    verified_email: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)
+    verified_domain: Mapped[str | None] = mapped_column(String(100), nullable=True)
+
+    # Temporary OTP state (cleared right after confirmation)
+    pending_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    pending_badge: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    verification_otp: Mapped[str | None] = mapped_column(String(6), nullable=True)
+    otp_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
+

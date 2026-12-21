@@ -5,10 +5,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, comments, posts, votes, users
+from app.api import auth, comments, posts, votes, users, follows, verification
 from app.core.database import Base, engine
-from app.models import comment, post, user, vote  # noqa: F401
+from app.models import comment, post, user, vote, follow
 from app.services.moderator import moderator
+
 
 
 @asynccontextmanager
@@ -39,6 +40,10 @@ app.include_router(posts.router)
 app.include_router(comments.router)
 app.include_router(votes.router)
 app.include_router(users.router)
+app.include_router(follows.router)
+app.include_router(verification.router)
+
+
 
 
 @app.get("/")
